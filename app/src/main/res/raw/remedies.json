@@ -1,0 +1,220 @@
+{
+    "Apple": {
+        "Apple_scab": [
+            "Remove and destroy infected leaves and fruit to prevent spread.",
+            "Apply fungicides like captan or mancozeb during early growing season.",
+            "Plant resistant varieties and ensure good air circulation by pruning."
+        ],
+        "Black_rot": [
+            "Prune and remove mummified fruits and infected branches.",
+            "Use fungicides such as copper-based sprays during bloom.",
+            "Maintain orchard sanitation and avoid overhead irrigation."
+        ],
+        "Cedar_apple_rust": [
+            "Remove nearby cedar or juniper trees if possible.",
+            "Apply fungicides (myclobutanil or propiconazole) at pink bud stage.",
+            "Plant resistant apple varieties to reduce infection risk."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Ensure proper watering and balanced fertilization.",
+            "Monitor regularly to catch any early signs of disease."
+        ]
+    },
+    "Blueberry": {
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Mulch to conserve moisture and reduce weeds.",
+            "Prune old canes to improve airflow and fruiting."
+        ]
+    },
+    "Cherry_(including_sour)": {
+        "Powdery_mildew": [
+            "Prune infected shoots and maintain air circulation.",
+            "Apply sulfur-based or systemic fungicides when disease appears.",
+            "Avoid overhead watering to keep foliage dry."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Water deeply but infrequently to encourage strong roots.",
+            "Apply balanced fertilizer during growing season."
+        ]
+    },
+    "Corn_(maize)": {
+        "Cercospora_leaf_spot Gray_leaf_spot": [
+            "Rotate crops with non-host plants like soybean or alfalfa.",
+            "Use resistant hybrids to reduce severity.",
+            "Apply fungicides like strobilurins or triazoles if disease pressure is high."
+        ],
+        "Common_rust_": [
+            "Plant resistant hybrids to minimize infection.",
+            "Apply fungicides at early stages if rust pustules appear.",
+            "Avoid continuous corn planting to reduce spore buildup."
+        ],
+        "Northern_Leaf_Blight": [
+            "Use resistant hybrids adapted to your region.",
+            "Apply fungicides when lesions first appear.",
+            "Rotate crops and manage crop residue to lower inoculum levels."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Ensure proper nitrogen fertilization for healthy growth.",
+            "Scout regularly to catch early disease signs."
+        ]
+    },
+    "Grape": {
+        "Black_rot": [
+            "Remove infected leaves, tendrils, and mummified berries.",
+            "Apply fungicides like mancozeb or myclobutanil at bloom.",
+            "Maintain good canopy management for airflow."
+        ],
+        "Esca_(Black_Measles)": [
+            "Prune and remove infected wood carefully.",
+            "Avoid mechanical injuries that may spread infection.",
+            "Use trunk renewal methods to manage infected vines."
+        ],
+        "Leaf_blight_(Isariopsis_Leaf_Spot)": [
+            "Remove infected leaves and debris from vineyard floor.",
+            "Apply fungicides such as captan or copper sprays.",
+            "Improve vineyard ventilation and avoid overhead irrigation."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Train vines properly to allow sunlight penetration.",
+            "Irrigate carefully to avoid water stress."
+        ]
+    },
+    "Orange": {
+        "Haunglongbing_(Citrus_greening)": [
+            "Control psyllid vector using insecticides or biological agents.",
+            "Remove and destroy infected trees to prevent spread.",
+            "Plant disease-free certified seedlings only."
+        ]
+    },
+    "Peach": {
+        "Bacterial_spot": [
+            "Apply copper-based bactericides during early season.",
+            "Avoid overhead irrigation to minimize leaf wetness.",
+            "Plant resistant varieties when possible."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Thin fruits to avoid overcrowding and improve airflow.",
+            "Apply balanced fertilizers as per soil test."
+        ]
+    },
+    "Pepper,_bell": {
+        "Bacterial_spot": [
+            "Use certified disease-free seeds and transplants.",
+            "Apply copper-based sprays regularly during wet weather.",
+            "Rotate with non-solanaceous crops to reduce inoculum."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Maintain optimal soil moisture without waterlogging.",
+            "Scout fields regularly to detect early infections."
+        ]
+    },
+    "Potato": {
+        "Early_blight": [
+            "Destroy infected plant debris after harvest.",
+            "Apply fungicides such as chlorothalonil or mancozeb.",
+            "Maintain proper crop rotation with non-host plants."
+        ],
+        "Late_blight": [
+            "Apply protective fungicides (metalaxyl, cymoxanil) at early signs.",
+            "Destroy volunteer plants and cull piles.",
+            "Ensure good field drainage to reduce humidity."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Hill soil around plants to protect tubers.",
+            "Irrigate evenly to avoid water stress."
+        ]
+    },
+    "Raspberry": {
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Mulch to conserve soil moisture and suppress weeds.",
+            "Prune canes to allow air circulation."
+        ]
+    },
+    "Soybean": {
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Rotate crops to maintain soil fertility.",
+            "Scout regularly for pests and diseases."
+        ]
+    },
+    "Squash": {
+        "Powdery_mildew": [
+            "Apply sulfur or potassium bicarbonate sprays at first sign.",
+            "Plant resistant varieties when available.",
+            "Ensure proper plant spacing for airflow."
+        ]
+    },
+    "Strawberry": {
+        "Leaf_scorch": [
+            "Remove and destroy infected leaves and debris.",
+            "Apply fungicides like captan or thiophanate-methyl.",
+            "Avoid overhead irrigation to reduce leaf wetness."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Apply straw mulch to keep fruits clean.",
+            "Monitor for pests like aphids and spider mites."
+        ]
+    },
+    "Tomato": {
+        "Bacterial_spot": [
+            "Apply copper-based bactericides to reduce spread.",
+            "Use certified disease-free seeds and transplants.",
+            "Avoid working in wet fields to prevent spread."
+        ],
+        "Early_blight": [
+            "Rotate with non-solanaceous crops for at least 2 years.",
+            "Apply fungicides such as mancozeb or chlorothalonil.",
+            "Stake plants to improve air circulation."
+        ],
+        "Late_blight": [
+            "Use resistant varieties when available.",
+            "Apply systemic fungicides (metalaxyl, cymoxanil).",
+            "Destroy infected plants promptly to reduce inoculum."
+        ],
+        "Leaf_Mold": [
+            "Provide good ventilation in greenhouses.",
+            "Apply fungicides such as chlorothalonil.",
+            "Avoid prolonged leaf wetness."
+        ],
+        "Septoria_leaf_spot": [
+            "Remove and destroy infected leaves immediately.",
+            "Use fungicides like mancozeb or copper sprays.",
+            "Practice crop rotation and avoid overhead watering."
+        ],
+        "Spider_mites Two-spotted_spider_mite": [
+            "Spray miticides or insecticidal soap when infestation starts.",
+            "Encourage natural predators like lady beetles.",
+            "Keep plants well-watered to reduce stress."
+        ],
+        "Target_Spot": [
+            "Apply fungicides such as azoxystrobin when spots appear.",
+            "Remove affected leaves to slow spread.",
+            "Rotate crops to break disease cycle."
+        ],
+        "Tomato_Yellow_Leaf_Curl_Virus": [
+            "Control whitefly vector using sticky traps or insecticides.",
+            "Remove infected plants to prevent spread.",
+            "Use resistant or tolerant tomato varieties."
+        ],
+        "Tomato_mosaic_virus": [
+            "Avoid handling plants after using tobacco products.",
+            "Use virus-free seeds and resistant varieties.",
+            "Disinfect tools and wash hands frequently."
+        ],
+        "healthy": [
+            "No disease detected. Maintain regular crop care.",
+            "Ensure balanced fertilization for healthy growth.",
+            "Monitor regularly for early disease symptoms."
+        ]
+    }
+}

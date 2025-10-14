@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+
+    <!-- Gradient green (light at top → dark at bottom) -->
+    <color name="gradient_start">#ccffcc</color> <!-- very light green -->
+    <color name="gradient_end">#339966</color>   <!-- darker green -->
+
+    <!-- Supporting colors -->
+    <color name="dark_green">#2E7D32</color>
+    <color name="text_gray">#616161</color>
+    <color name="text_light_gray">#D3D3D3</color>
+    <color name="splash_green">#81C784</color> <!-- soft green -->
+    <color name="light_leaf_green">#AED581</color> <!-- pastel green -->
+    <color name="green_500">#4CAF50</color> <!-- Material Green 500 -->
+
+    <color name="green_700">#388E3C</color>
+    <color name="light_green">#81C784</color>
+    <color name="gray_600">#757575</color>
+    <color name="red_500">#F44336</color>
+    <color name="orange_500">#FF9800</color>
+    
+    <color name="material_dynamic_neutral60">#4CAF50</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
