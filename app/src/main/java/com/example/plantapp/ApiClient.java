@@ -12,7 +12,7 @@ import java.io.IOException;
 
 public class ApiClient {
     // Base URL for plant disease prediction API
-    private static final String BASE_URL = "https://updated-plant-disease.onrender.com";
+    private static final String BASE_URL = "http://192.168.43.43:5001";
     // Base URL for authentication endpoints
     private static final String AUTH_BASE_URL = "http://192.168.43.43:5000/api/auth";
     private static OkHttpClient client;

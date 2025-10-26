@@ -237,7 +237,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="@android:color/white"
+                        android:textColor="@android:color/black"
                         android:layout_marginBottom="8dp"
                         tools:text="Apple"/>
 
@@ -252,14 +252,14 @@
                         android:layout_height="wrap_content"
                         android:text="Disease Detected"
                         android:textSize="14sp"
-                        android:textColor="@android:color/white"/>
+                        android:textColor="@android:color/black"/>
 
                     <TextView
                         android:id="@+id/diseaseNameText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textSize="18sp"
-                        android:textColor="@android:color/white"
+                        android:textColor="@android:color/black"
                         android:layout_marginTop="4dp"
                         tools:text="Black Rot"/>
 
@@ -274,14 +274,14 @@
                         android:layout_height="wrap_content"
                         android:text="Recommended Treatment"
                         android:textSize="14sp"
-                        android:textColor="@android:color/white"/>
+                        android:textColor="@android:color/black"/>
 
                     <TextView
                         android:id="@+id/remediesText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textSize="16sp"
-                        android:textColor="@android:color/white"
+                        android:textColor="@android:color/black"
                         android:layout_marginTop="4dp"
                         android:lineSpacingExtra="4dp"
                         tools:text="1. Remove infected parts.\n2. Apply fungicide."/>
@@ -307,11 +307,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:drawableStart="@drawable/ic_chat"
-                android:drawableTint="@color/green_500"
+                android:drawableTint="@color/white"
                 android:text="Chat with Plant Doctor"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:visibility="gone"
-                app:strokeColor="@color/green_500"
+                app:strokeColor="@color/white"
                 app:strokeWidth="1dp"/>
 
             <com.google.android.material.button.MaterialButton
@@ -320,9 +320,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:backgroundTint="@color/green_500"
+                android:backgroundTint="@color/white"
                 android:text="Diagnose Another Plant"
-                android:textColor="@android:color/white"/>
+                android:textColor="@android:color/black"/>
 
         </LinearLayout>
     </ScrollView>

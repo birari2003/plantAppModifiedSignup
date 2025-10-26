@@ -20,7 +20,7 @@ android {
         applicationId = "com.example.plantapp"
         
         // Add the API key to BuildConfig
-        buildConfigField("String", "GEMINI_API_KEY", "\"${localProperties.getProperty("GEMINI_API_KEY")}\"")
+        buildConfigField("String", "SAMBA_API_KEY", "\"${localProperties.getProperty("SAMBA_API_KEY")}\"")
         minSdk = 24
         targetSdk = 36
         versionCode = 1

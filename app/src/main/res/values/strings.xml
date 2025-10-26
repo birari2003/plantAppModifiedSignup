@@ -1,5 +1,13 @@
 <resources>
     <string name="app_name">PlantGuard</string>
+    
+    <!-- Gender options for signup -->
+    <string-array name="gender_array">
+        <item>Select Gender</item>
+        <item>Male</item>
+        <item>Female</item>
+        <item>Other</item>
+    </string-array>
     <!-- Plant Diagnosis Activity -->
     <string name="take_photo">Take Photo</string>
     <string name="upload_from_gallery">Upload from Gallery</string>

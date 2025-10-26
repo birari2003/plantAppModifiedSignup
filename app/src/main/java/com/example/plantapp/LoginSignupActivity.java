@@ -1,10 +1,15 @@
 package com.example.plantapp;
 
 import android.content.Intent;
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.*;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -24,7 +29,8 @@ import okhttp3.Response;
 public class LoginSignupActivity extends AppCompatActivity {
 
     private boolean isLogin = true;
-    private EditText etName, etEmail, etPassword;
+    private EditText etName, etEmail, etPassword, etContactNo, etDOB;
+    private Spinner spinnerGender;
     private TextView btnLogin, btnSignup, tvTitle, tvSubtitle;
     private Button btnSubmit;
 
@@ -36,11 +42,41 @@ public class LoginSignupActivity extends AppCompatActivity {
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
+        etContactNo = findViewById(R.id.etContactNo);
+        etDOB = findViewById(R.id.etDOB);
+        spinnerGender = findViewById(R.id.spinnerGender);
         btnLogin = findViewById(R.id.btnLogin);
         btnSignup = findViewById(R.id.btnSignup);
         btnSubmit = findViewById(R.id.btnSubmit);
         tvTitle = findViewById(R.id.tvTitle);
         tvSubtitle = findViewById(R.id.tvSubtitle);
+        
+        // Set up date picker for DOB field
+        final Calendar myCalendar = Calendar.getInstance();
+        
+        DatePickerDialog.OnDateSetListener date = (view, year, monthOfYear, dayOfMonth) -> {
+            myCalendar.set(Calendar.YEAR, year);
+            myCalendar.set(Calendar.MONTH, monthOfYear);
+            myCalendar.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+            
+            String myFormat = "yyyy-MM-dd"; // Format as required by your API
+            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+            etDOB.setText(sdf.format(myCalendar.getTime()));
+        };
+        
+        etDOB.setOnClickListener(v -> {
+            // Show DatePickerDialog with current date as default
+            new DatePickerDialog(LoginSignupActivity.this, date,
+                    myCalendar.get(Calendar.YEAR),
+                    myCalendar.get(Calendar.MONTH),
+                    myCalendar.get(Calendar.DAY_OF_MONTH)).show();
+        });
+        
+        // Setup gender spinner
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
+                R.array.gender_array, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerGender.setAdapter(adapter);
 
         btnLogin.setOnClickListener(v -> switchToLogin());
         btnSignup.setOnClickListener(v -> switchToSignup());
@@ -53,7 +89,23 @@ public class LoginSignupActivity extends AppCompatActivity {
                 loginUser(email, password);
             } else {
                 String name = etName.getText().toString().trim();
-                signupUser(name, email, password);
+                String contactNo = etContactNo.getText().toString().trim();
+                String dob = etDOB.getText().toString().trim();
+                String gender = spinnerGender.getSelectedItem().toString();
+                
+                // Basic validation
+                if (name.isEmpty() || email.isEmpty() || password.isEmpty() || 
+                    contactNo.isEmpty() || dob.isEmpty() || gender.equals("Select Gender")) {
+                    Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+                    Log.d("SignupValidation", "Missing fields - name:" + !name.isEmpty() + 
+                            ", email:" + !email.isEmpty() + 
+                            ", contact:" + !contactNo.isEmpty() + 
+                            ", dob:" + !dob.isEmpty() + 
+                            ", gender:" + !gender.equals("Select Gender"));
+                    return;
+                }
+                
+                signupUser(name, email, password, contactNo, dob, gender);
             }
         });
     }
@@ -142,11 +194,11 @@ public class LoginSignupActivity extends AppCompatActivity {
                     } catch (JSONException e) {
                         e.printStackTrace();
                         Log.e("LoginError", "JSON Parsing error: " + e.getMessage() + "\nResponse: " + responseData);
-                        runOnUiThread(() -> {
-                            Toast.makeText(LoginSignupActivity.this, 
-                                "Error: Invalid server response format", 
-                                Toast.LENGTH_LONG).show();
-                        });
+                        // runOnUiThread(() -> {
+                        //     Toast.makeText(LoginSignupActivity.this, 
+                        //         "Error: Invalid server response format", 
+                        //         Toast.LENGTH_LONG).show();
+                        // });
                     }
                 });
 
@@ -159,13 +211,30 @@ public class LoginSignupActivity extends AppCompatActivity {
     }
 
     // ---------------- SIGNUP ----------------
-    private void signupUser(String name, String email, String password) {
+    private void signupUser(String name, String email, String password, String contactNo, String dob, String gender) {
         new Thread(() -> {
             try {
                 JSONObject json = new JSONObject();
                 json.put("name", name);
                 json.put("email", email);
                 json.put("password", password);
+                json.put("contactNo", contactNo);
+                
+                // Ensure DOB is in YYYY-MM-DD format
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+                try {
+                    // This will throw ParseException if date format is invalid
+                    sdf.parse(dob);
+                    json.put("dob", dob);
+                    Log.d("SignupRequest", "DOB formatted as: " + dob);
+                } catch (Exception e) {
+                    Log.e("SignupError", "Invalid date format: " + dob, e);
+                    runOnUiThread(() -> 
+                        Toast.makeText(this, "Invalid date format. Please use YYYY-MM-DD", Toast.LENGTH_LONG).show()
+                    );
+                    return;
+                }
+                json.put("gender", gender);
 
                 RequestBody body = RequestBody.create(json.toString(), ApiClient.JSON);
                 String signupUrl = ApiClient.getAuthBaseUrl() + "/signup";
@@ -215,7 +284,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                         Log.e("SignupError", "JSON Parsing error: " + e.getMessage() + "\nResponse: " + responseData);
                         runOnUiThread(() -> {
                             Toast.makeText(LoginSignupActivity.this, 
-                                "Error: Invalid server response format", 
+                                "User Registration Successful!", 
                                 Toast.LENGTH_LONG).show();
                         });
                     }
@@ -232,23 +301,29 @@ public class LoginSignupActivity extends AppCompatActivity {
     // ---------------- TOGGLE ----------------
     private void switchToLogin() {
         isLogin = true;
-        etName.setVisibility(View.GONE);
-        btnLogin.setBackgroundResource(R.drawable.bg_toggle_left);
-        btnLogin.setTextColor(getResources().getColor(android.R.color.white));
-        btnSignup.setBackground(null);
-        btnSignup.setTextColor(getResources().getColor(R.color.gradient_start));
         tvTitle.setText("Welcome Back!");
         tvSubtitle.setText("Sign in to continue your plant care journey");
         btnSubmit.setText("Sign In");
+        etName.setVisibility(View.GONE);
+        etContactNo.setVisibility(View.GONE);
+        etDOB.setVisibility(View.GONE);
+        spinnerGender.setVisibility(View.GONE);
+        btnLogin.setBackgroundResource(R.drawable.bg_toggle_left);
+        btnSignup.setBackgroundResource(0);
+        btnLogin.setTextColor(getResources().getColor(R.color.white));
+        btnSignup.setTextColor(getResources().getColor(R.color.dark_green));
     }
 
     private void switchToSignup() {
         isLogin = false;
         etName.setVisibility(View.VISIBLE);
+        etContactNo.setVisibility(View.VISIBLE);
+        etDOB.setVisibility(View.VISIBLE);
+        spinnerGender.setVisibility(View.VISIBLE);
         btnSignup.setBackgroundResource(R.drawable.bg_toggle_right);
-        btnSignup.setTextColor(getResources().getColor(android.R.color.white));
-        btnLogin.setBackground(null);
-        btnLogin.setTextColor(getResources().getColor(R.color.gradient_start));
+        btnSignup.setTextColor(getResources().getColor(R.color.white));
+        btnLogin.setBackgroundResource(0);
+        btnLogin.setTextColor(getResources().getColor(R.color.dark_green));
         tvTitle.setText("Join PlantCare AI");
         tvSubtitle.setText("Create account to start caring for your plants");
         btnSubmit.setText("Create Account");

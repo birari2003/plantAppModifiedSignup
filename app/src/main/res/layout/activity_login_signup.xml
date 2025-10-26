@@ -121,7 +121,47 @@
                 android:drawableStart="@drawable/ic_person"
                 android:layout_marginTop="20dp"
                 android:visibility="gone"
+                android:textColor="@color/black"
                 android:background="@drawable/bg_edittext"/>
+
+            <!-- Contact Number (signup only) -->
+            <EditText
+                android:id="@+id/etContactNo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Contact Number"
+                android:inputType="phone"
+                android:drawableStart="@drawable/ic_phone"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                android:textColor="@color/black"
+                android:background="@drawable/bg_edittext"/>
+
+            <!-- Date of Birth (signup only) -->
+            <EditText
+                android:id="@+id/etDOB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Date of Birth (YYYY-MM-DD)"
+                android:focusable="false"
+                android:clickable="true"
+                android:focusableInTouchMode="false"
+                android:inputType="none"
+                android:drawableStart="@drawable/ic_calendar"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                android:textColor="@color/black"
+                android:background="@drawable/bg_edittext"/>
+
+            <!-- Gender (signup only) -->
+            <Spinner
+                android:id="@+id/spinnerGender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                android:background="@drawable/bg_edittext"
+                android:spinnerMode="dropdown"/>
 
             <!-- Email -->
             <EditText
@@ -131,6 +171,7 @@
                 android:hint="Email Address"
                 android:drawableStart="@drawable/ic_email"
                 android:layout_marginTop="20dp"
+                android:textColor="@color/black"
                 android:background="@drawable/bg_edittext"/>
 
             <!-- Password -->
@@ -142,6 +183,7 @@
                 android:inputType="textPassword"
                 android:drawableStart="@drawable/ic_lock"
                 android:layout_marginTop="20dp"
+                android:textColor="@color/black"
                 android:background="@drawable/bg_edittext"/>
 
             <!-- Submit Button -->
@@ -152,19 +194,19 @@
                 android:text="Sign In"
                 android:layout_marginTop="30dp"
                 android:backgroundTint="@color/gradient_start"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:padding="16dp"
                 android:background="@drawable/bg_button"/>
 
             <!-- Forgot Password -->
-            <TextView
+            <!-- <TextView
                 android:id="@+id/tvForgotPassword"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Forgot Password?"
                 android:textColor="@color/dark_green"
                 android:layout_gravity="center"
-                android:layout_marginTop="20dp"/>
+                android:layout_marginTop="20dp"/> -->
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
